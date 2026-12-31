@@ -1,0 +1,22 @@
+name: Proposal
+description: A change you would like to make, before you write it
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: The change you propose
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I wrote this text myself, and I can explain it.
+          required: true

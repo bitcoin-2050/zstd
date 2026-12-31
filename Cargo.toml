@@ -1,0 +1,104 @@
+[package]
+name = "bitcoin2050-zstd"
+version = "1.0.0"
+description = "Compress and decompress zstd in plain Rust: every level, streams, dictionaries, no C library and no dependency."
+authors = ["Mounir R'Quiba"]
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+homepage = "https://bitcoin2050.org"
+repository = "https://github.com/bitcoin-2050/zstd"
+readme = "README.md"
+keywords = ["zstd", "zstandard", "compression", "decompression", "rfc8878"]
+categories = ["compression", "encoding"]
+# The folders under `tests` are those that the unit tests read.
+include = [
+    "/src/**",
+    "/examples/zstd_pipe.rs",
+    "/tests/internal/**",
+    "/tests/support/**",
+    "/tests/vectors/**",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+    "/NOTICE",
+]
+
+[features]
+default = ["compress", "decompress", "std"]
+# Writes frames, and trains dictionaries.
+compress = []
+# Reads frames.
+decompress = []
+# Readers, writers and threads. Without it, `alloc` is enough.
+std = []
+
+# None: the format, its checksum and its entropy coders are written here.
+[dependencies]
+
+[dev-dependencies]
+# The C library, to exchange frames with it in the tests and to be compared with it.
+zstd = { version = "=0.13.6", default-features = false, features = ["zdict_builder", "zstdmt"] }
+# Asks `zstd::zstd_safe` for the seekable files that the C library reads and writes.
+zstd-seekable = { package = "zstd-safe", version = "7.2", default-features = false, features = ["seekable"] }
+# The other implementations in Rust, for the comparison: `ruzstd` without the checksum it would add to every frame.
+ruzstd = { version = "=0.9.1", default-features = false, features = ["std"] }
+mzstd = "=0.2.19"
+zrip = "=0.8.38"
+
+[[example]]
+name = "zstd_pipe"
+required-features = ["compress", "decompress", "std"]
+
+[lib]
+# Its unit tests are not benchmarks.
+bench = false
+
+[[bench]]
+name = "comparison"
+harness = false
+
+[[bench]]
+name = "small_messages"
+harness = false
+
+[[bench]]
+name = "threads_and_distance"
+harness = false
+
+[lints.rust]
+# One line of `src/processor.rs` expects it, and says why.
+unsafe_code = "deny"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+# A new variant shows every match that must decide what to do with it.
+wildcard_enum_match_arm = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+
+[profile.bench]
+lto = "fat"
+codegen-units = 1
+
+# The fuzz targets are a workspace of their own: they build with nightly and sanitizers.
+[workspace]
+members = ["."]
+exclude = ["fuzz"]

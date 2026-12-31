@@ -1,0 +1,38 @@
+# Dependency policy: permissive licenses only, crates.io only, known vulnerabilities refused.
+# The policy of the crate (`../deny.toml`), for the graph of the fuzz targets.
+
+[graph]
+all-features = true
+
+[advisories]
+# Every RustSec advisory fails the check unless it is listed here with a reason.
+ignore = []
+yanked = "deny"
+
+[licenses]
+include-dev = true
+# An allowed license that no crate uses is an error, so that the list only grows on purpose.
+unused-allowed-license = "deny"
+unused-license-exception = "deny"
+allow = [
+    "Apache-2.0",
+    "MIT",
+]
+exceptions = [
+    # libfuzzer-sys declares `(MIT OR Apache-2.0) AND NCSA`: the libFuzzer sources it bundles
+    # are under the University of Illinois/NCSA license, permissive too. It is linked into the
+    # fuzzing binaries only, never into the library.
+    { crate = "libfuzzer-sys", allow = ["NCSA"] },
+]
+confidence-threshold = 0.93
+
+[bans]
+# The shipped graph (dev-dependencies aside, cargo-deny's default) has no duplicate version.
+multiple-versions = "deny"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

@@ -1,0 +1,5 @@
+# Pinned, so that every contributor and every benchmark builds with the same compiler.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

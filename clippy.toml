@@ -1,0 +1,13 @@
+# Tests may unwrap: a failing unwrap in a test IS the test failure, with its location.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+# Short names that say nothing are refused.
+min-ident-chars-threshold = 2
+allowed-idents-below-min-chars = ["i"]
+too-many-lines-threshold = 60
+cognitive-complexity-threshold = 15
+too-many-arguments-threshold = 5
+# Proper names written in prose, not code: clippy's own, and the protocol's.
+doc-valid-idents = ["..", "ZeroMQ"]

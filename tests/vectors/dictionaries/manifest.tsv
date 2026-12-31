@@ -1,0 +1,13 @@
+vector	original	dictionary	command
+text-150k.l1.every-symbol.zst	text-150k	every-symbol.dict	zstd -q -c -1 -D every-symbol.dict text-150k
+text-150k.l3.every-symbol.zst	text-150k	every-symbol.dict	zstd -q -c -3 -D every-symbol.dict text-150k
+text-150k.l19.every-symbol.zst	text-150k	every-symbol.dict	zstd -q -c -19 -D every-symbol.dict text-150k
+records-40k.l1.every-symbol.zst	records-40k	every-symbol.dict	zstd -q -c -1 -D every-symbol.dict records-40k
+records-40k.l3.every-symbol.zst	records-40k	every-symbol.dict	zstd -q -c -3 -D every-symbol.dict records-40k
+records-40k.l19.every-symbol.zst	records-40k	every-symbol.dict	zstd -q -c -19 -D every-symbol.dict records-40k
+text-150k.l1.partial-literals.zst	text-150k	partial-literals.dict	zstd -q -c -1 -D partial-literals.dict text-150k
+text-150k.l3.partial-literals.zst	text-150k	partial-literals.dict	zstd -q -c -3 -D partial-literals.dict text-150k
+text-150k.l19.partial-literals.zst	text-150k	partial-literals.dict	zstd -q -c -19 -D partial-literals.dict text-150k
+records-40k.l1.partial-literals.zst	records-40k	partial-literals.dict	zstd -q -c -1 -D partial-literals.dict records-40k
+records-40k.l3.partial-literals.zst	records-40k	partial-literals.dict	zstd -q -c -3 -D partial-literals.dict records-40k
+records-40k.l19.partial-literals.zst	records-40k	partial-literals.dict	zstd -q -c -19 -D partial-literals.dict records-40k

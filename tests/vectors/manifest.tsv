@@ -1,0 +1,52 @@
+vector	original	dictionary	command
+empty.l1.zst	empty	-	zstd -q -c -1 empty
+empty.l3.zst	empty	-	zstd -q -c -3 empty
+empty.l9.zst	empty	-	zstd -q -c -9 empty
+empty.l19.zst	empty	-	zstd -q -c -19 empty
+one-byte.l1.zst	one-byte	-	zstd -q -c -1 one-byte
+one-byte.l3.zst	one-byte	-	zstd -q -c -3 one-byte
+one-byte.l9.zst	one-byte	-	zstd -q -c -9 one-byte
+one-byte.l19.zst	one-byte	-	zstd -q -c -19 one-byte
+text-1k.l1.zst	text-1k	-	zstd -q -c -1 text-1k
+text-1k.l3.zst	text-1k	-	zstd -q -c -3 text-1k
+text-1k.l9.zst	text-1k	-	zstd -q -c -9 text-1k
+text-1k.l19.zst	text-1k	-	zstd -q -c -19 text-1k
+text-150k.l1.zst	text-150k	-	zstd -q -c -1 text-150k
+text-150k.l3.zst	text-150k	-	zstd -q -c -3 text-150k
+text-150k.l9.zst	text-150k	-	zstd -q -c -9 text-150k
+text-150k.l19.zst	text-150k	-	zstd -q -c -19 text-150k
+text-block-exact.l1.zst	text-block-exact	-	zstd -q -c -1 text-block-exact
+text-block-exact.l3.zst	text-block-exact	-	zstd -q -c -3 text-block-exact
+text-block-exact.l9.zst	text-block-exact	-	zstd -q -c -9 text-block-exact
+text-block-exact.l19.zst	text-block-exact	-	zstd -q -c -19 text-block-exact
+text-block-plus-one.l1.zst	text-block-plus-one	-	zstd -q -c -1 text-block-plus-one
+text-block-plus-one.l3.zst	text-block-plus-one	-	zstd -q -c -3 text-block-plus-one
+text-block-plus-one.l9.zst	text-block-plus-one	-	zstd -q -c -9 text-block-plus-one
+text-block-plus-one.l19.zst	text-block-plus-one	-	zstd -q -c -19 text-block-plus-one
+random-20k.l1.zst	random-20k	-	zstd -q -c -1 random-20k
+random-20k.l3.zst	random-20k	-	zstd -q -c -3 random-20k
+random-20k.l9.zst	random-20k	-	zstd -q -c -9 random-20k
+random-20k.l19.zst	random-20k	-	zstd -q -c -19 random-20k
+runs-300k.l1.zst	runs-300k	-	zstd -q -c -1 runs-300k
+runs-300k.l3.zst	runs-300k	-	zstd -q -c -3 runs-300k
+runs-300k.l9.zst	runs-300k	-	zstd -q -c -9 runs-300k
+runs-300k.l19.zst	runs-300k	-	zstd -q -c -19 runs-300k
+records-40k.l1.zst	records-40k	-	zstd -q -c -1 records-40k
+records-40k.l3.zst	records-40k	-	zstd -q -c -3 records-40k
+records-40k.l9.zst	records-40k	-	zstd -q -c -9 records-40k
+records-40k.l19.zst	records-40k	-	zstd -q -c -19 records-40k
+mixed-80k.l1.zst	mixed-80k	-	zstd -q -c -1 mixed-80k
+mixed-80k.l3.zst	mixed-80k	-	zstd -q -c -3 mixed-80k
+mixed-80k.l9.zst	mixed-80k	-	zstd -q -c -9 mixed-80k
+mixed-80k.l19.zst	mixed-80k	-	zstd -q -c -19 mixed-80k
+records-40k.l22.zst	records-40k	-	sh -c zstd -q -c --ultra -22 < records-40k
+far-repeat-8m.l22.zst	far-repeat-8m	-	zstd -q -c --ultra -22 far-repeat-8m
+text-150k.l3-no-check.zst	text-150k	-	zstd -q -c -3 --no-check text-150k
+text-150k.l19-long27-stdin.zst	text-150k	-	sh -c zstd -q -c -19 --long=27 < text-150k
+mixed-80k.l3-long27-stdin.zst	mixed-80k	-	sh -c zstd -q -c -3 --long=27 < mixed-80k
+records-40k.l3-dict.zst	records-40k	records.dict	zstd -q -c -3 -D prototypes/poc-24-zstd/tests/vectors/records.dict records-40k
+records-40k.l19-dict.zst	records-40k	records.dict	zstd -q -c -19 -D prototypes/poc-24-zstd/tests/vectors/records.dict records-40k
+records-40k.l3-dict-no-id.zst	records-40k	records.dict	zstd -q -c -3 --no-dictID -D prototypes/poc-24-zstd/tests/vectors/records.dict records-40k
+records-40k.l3-raw-dict.zst	records-40k	raw-content.dict	zstd -q -c -3 -D prototypes/poc-24-zstd/tests/vectors/raw-content.dict records-40k
+concatenated.zst	text-1k+random-20k	-	sh -c cat prototypes/poc-24-zstd/tests/vectors/text-1k.l3.zst prototypes/poc-24-zstd/tests/vectors/random-20k.l1.zst
+skippable.zst	text-1k	-	sh -c printf '\120\052\115\030\005\000\000\000hello'; cat prototypes/poc-24-zstd/tests/vectors/text-1k.l3.zst; printf '\137\052\115\030\000\000\000\000'

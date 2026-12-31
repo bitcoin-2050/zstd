@@ -1,0 +1,249 @@
+[package]
+name = "bitcoin2050-zstd-fuzz"
+version = "0.0.0"
+description = "Fuzz targets of bitcoin2050-zstd: `cargo +nightly fuzz run <target>`."
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+# The libFuzzer driver cargo-fuzz uses.
+libfuzzer-sys = "0.4"
+bitcoin2050-zstd = { path = ".." }
+
+# A workspace of its own: fuzzing builds with nightly and sanitizers.
+[workspace]
+members = ["."]
+
+# The lints of the crate, copied: this workspace cannot inherit them.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+# A new variant shows every match that must decide what to do with it.
+wildcard_enum_match_arm = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+
+[[bin]]
+name = "block_decompress"
+path = "fuzz_targets/block_decompress.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_against_reference"
+path = "fuzz_targets/decode_against_reference.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_against_reference_with_dictionary"
+path = "fuzz_targets/decode_against_reference_with_dictionary.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_no_panic"
+path = "fuzz_targets/decode_no_panic.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decompress_to_buffer_against_decompress"
+path = "fuzz_targets/decompress_to_buffer_against_decompress.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dictionary_decompress"
+path = "fuzz_targets/dictionary_decompress.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dictionary_encode_against_reference"
+path = "fuzz_targets/dictionary_encode_against_reference.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dictionary_loader"
+path = "fuzz_targets/dictionary_loader.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dictionary_round_trip"
+path = "fuzz_targets/dictionary_round_trip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dictionary_training"
+path = "fuzz_targets/dictionary_training.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "encode_against_reference"
+path = "fuzz_targets/encode_against_reference.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fast_parameters_against_reference"
+path = "fuzz_targets/fast_parameters_against_reference.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "frame_info_against_decoder"
+path = "fuzz_targets/frame_info_against_decoder.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "raw_dictionary_round_trip"
+path = "fuzz_targets/raw_dictionary_round_trip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "kept_compressor_round_trip"
+path = "fuzz_targets/kept_compressor_round_trip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "kept_decoder_against_new_ones"
+path = "fuzz_targets/kept_decoder_against_new_ones.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "round_trip"
+path = "fuzz_targets/round_trip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "search_parameters_round_trip"
+path = "fuzz_targets/search_parameters_round_trip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "stream_decode_against_one_shot"
+path = "fuzz_targets/stream_decode_against_one_shot.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "stream_decode_malformed"
+path = "fuzz_targets/stream_decode_malformed.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "stream_encode_round_trip"
+path = "fuzz_targets/stream_encode_round_trip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "stream_raw_against_one_shot"
+path = "fuzz_targets/stream_raw_against_one_shot.rs"
+test = false
+doc = false
+bench = false
+
+# Overflow checks and debug assertions stay on: an overflow an input reaches panics and is
+# kept, instead of wrapping in silence.
+[profile.release]
+debug-assertions = true
+overflow-checks = true
+
+# What the targets that compare with the zstd program share.
+[lib]
+name = "bitcoin2050_zstd_fuzz"
+path = "src/lib.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "shared_frame_round_trip"
+path = "fuzz_targets/shared_frame_round_trip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "long_damaged_frame"
+path = "fuzz_targets/long_damaged_frame.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "older_version_round_trip"
+path = "fuzz_targets/older_version_round_trip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "first_frame_against_decompress"
+path = "fuzz_targets/first_frame_against_decompress.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "seekable_against_decompress"
+path = "fuzz_targets/seekable_against_decompress.rs"
+test = false
+doc = false
+bench = false
