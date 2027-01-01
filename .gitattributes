@@ -1,0 +1,2 @@
+# The files are checked out as they are in Git, whatever the settings of who clones: the tests read them byte for byte.
+* -text
