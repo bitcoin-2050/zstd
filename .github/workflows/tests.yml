@@ -1,0 +1,83 @@
+# Copyright 2026 Mounir R'Quiba
+# SPDX-License-Identifier: Apache-2.0
+#
+# What must pass before a change is taken. Once a week too: the machines change, and a dependency may turn out to be vulnerable.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '26 2 * * 1'
+  workflow_dispatch:
+
+# Nothing here writes to the repository, and no step is given a secret.
+permissions:
+  contents: read
+
+# A new commit on a branch stops the checks of the one before.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_TERM_COLOR: never
+
+jobs:
+  test:
+    name: test, ${{ matrix.system }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-24.04, macos-26, windows-2025]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust, at the version of rust-toolchain.toml
+        run: rustup toolchain install --no-self-update
+      - name: Clippy, without a warning
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - name: Tests
+        run: cargo test --locked --all-features --no-fail-fast
+
+  check:
+    name: format, documentation, oldest Rust, dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust, at the version of rust-toolchain.toml
+        run: rustup toolchain install --no-self-update
+      - name: Format
+        run: cargo fmt --check
+      - name: Clippy, with the default features alone
+        run: cargo clippy --locked -- -D warnings
+      - name: Documentation, without a warning
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --locked --no-deps --all-features
+      - name: Rust 1.89.0, the oldest that Cargo.toml announces
+        run: |
+          rustup toolchain install 1.89.0 --profile minimal --no-self-update
+          cargo +1.89.0 check --locked --all-features
+      - name: cargo-deny, whose file is the one expected
+        run: |
+          archive=cargo-deny-0.22.3-x86_64-unknown-linux-musl
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/$archive.tar.gz" \
+            "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/$archive.tar.gz"
+          echo "f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c  $RUNNER_TEMP/$archive.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$archive.tar.gz" -C "$HOME/.cargo/bin" --strip-components 1 "$archive/cargo-deny"
+      - name: Licences, known vulnerabilities and sources of the dependencies
+        run: cargo deny --locked check
