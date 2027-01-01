@@ -1,5 +1,7 @@
 # bitcoin2050-zstd
 
+[![tests](https://github.com/bitcoin-2050/zstd/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bitcoin-2050/zstd/actions/workflows/tests.yml) [![crates.io](https://img.shields.io/crates/v/bitcoin2050-zstd)](https://crates.io/crates/bitcoin2050-zstd) [![docs.rs](https://img.shields.io/docsrs/bitcoin2050-zstd)](https://docs.rs/bitcoin2050-zstd) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/bitcoin-2050/zstd/blob/main/LICENSE)
+
 ![bitcoin2050-zstd packs a log of 928 KB into a file of 167 KB, and opens it again: in Rust alone, no C library and no dependency.](https://bitcoin2050.org/pictures/zstd/cover.svg)
 
 zstd makes files smaller, and opens them again very fast. This crate is zstd written in Rust, with no C library and no dependency: it reads the files of the `zstd` program, and the program reads its files.
